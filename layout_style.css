@@ -1,0 +1,499 @@
+/* กำหนดสีหลักของธีม */
+:root {
+    --primary-blue: #0066cc; 
+    --dark-gray: #333333;
+    --text-gray: #555555;
+    --bg-light: #f4f6f9; 
+    --white: #ffffff;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--dark-gray);
+}
+
+/* -------------------------
+   สไตล์ของ Header (แถบเมนู)
+   ------------------------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--white);
+    padding: 15px 50px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo img {
+    height: 55px;
+    width: auto;
+    display: block;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.logo-text h1 {
+    margin: 0; 
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary-blue);
+    line-height: 1.1;
+    letter-spacing: 0.5px;
+}
+
+.logo-text p {
+    margin: 2px 0 0 0; 
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary-blue);
+    letter-spacing: 0.5px;
+    line-height: 1;
+}
+
+ul.nav-links {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+ul.nav-links li {
+    position: relative;
+    margin: 0 5px;
+}
+
+ul.nav-links a {
+    display: block;
+    color: var(--text-gray);
+    text-decoration: none;
+    padding: 10px 18px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+ul.nav-links a:hover, .dropdown:hover .dropbtn {
+    color: var(--primary-blue);
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: var(--white);
+    min-width: 200px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    border-top: 3px solid var(--primary-blue);
+    z-index: 1;
+    top: 100%;
+    left: 0;
+    border-radius: 0 0 5px 5px;
+}
+
+.dropdown-content a {
+    padding: 12px 16px;
+    color: var(--text-gray);
+    border-bottom: 1px solid #eeeeee;
+}
+
+.dropdown-content a:hover {
+    background-color: #f0f7ff;
+    color: var(--primary-blue);
+    padding-left: 22px;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.contact-btn {
+    background-color: var(--primary-blue);
+    color: var(--white) !important;
+    border-radius: 25px;
+    padding: 10px 24px !important;
+    margin-left: 15px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.contact-btn:hover {
+    background-color: #004c99;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 102, 204, 0.3);
+}
+
+/* -------------------------
+   พื้นที่เนื้อหาจำลอง (Main)
+   ------------------------- */
+.main-content {
+    padding: 100px 20px;
+    text-align: center;
+    min-height: 50vh;
+}
+
+.main-content h1 {
+    color: var(--primary-blue);
+}
+
+/* -------------------------
+   สไตล์ของ Footer
+   ------------------------- */
+.footer {
+    background-color: var(--dark-gray);
+    color: #bbbbbb;
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 14px;
+}
+
+.footer .company-name {
+    color: var(--white);
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+/* -------------------------
+   สไตล์ของ FAB Menu (ปุ่มลอยมุมขวาล่าง)
+   ------------------------- */
+.fab-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.fab-options {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 15px;         
+    margin-bottom: 20px; 
+    margin-right: 2px !important; 
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px); 
+    transition: all 0.3s ease; 
+}
+
+.fab-options.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0); 
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+/* ควบคุมสีและเส้นใต้ของเมนูลิงก์ทั้งหมด */
+.menu-item, 
+.menu-item:visited, 
+.menu-item:hover, 
+.menu-item:active {
+    text-decoration: none !important; 
+    color: white !important;
+}
+
+.menu-label {
+    background-color: #333333;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    margin-right: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.menu-label::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -10px;
+    transform: translateY(-50%);
+    border-width: 6px 0 6px 10px;
+    border-style: solid;
+    border-color: transparent transparent transparent #333333;
+}
+
+.menu-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.menu-icon i {
+    color: white !important;
+}
+
+/* สีปุ่มย่อย */
+.line-color { background-color: #00c300; }
+.phone-color { background-color: #0084ff; }
+.email-color { background-color: #4eb68a; }
+.chat-color { background-color: #61a6ff; }
+
+/* ปุ่มกดหลักสีแดง */
+.my-button {
+    background-color: #111111;
+    color: white; 
+    width: 65px;
+    height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    font-size: 28px;
+    transition: transform 0.3s;
+}
+
+.my-button.rotate {
+    transform: rotate(45deg); 
+    background-color: #ff3333; 
+}
+
+/* -------------------------
+   สไตล์ของ Pop-up (Modal)
+   ------------------------- */
+/* 1. พื้นหลังสีดำโปร่งใส คลุมเต็มหน้าจอ */
+.modal-overlay {
+    display: none; /* ซ่อนไว้ก่อนแต่แรก */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* สีดำโปร่งใส */
+    z-index: 10000; /* บังคับให้อยู่บนสุดทับทุกสิ่งในเว็บ */
+    justify-content: center;
+    align-items: center;
+}
+
+/* 2. กล่องเนื้อหาสีขาวตรงกลาง */
+.modal-box {
+    background-color: white;
+    padding: 50px 70px;
+    border-radius: 8px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+    animation: popIn 0.3s ease; /* เอฟเฟกต์เด้งดึ๋งตอนเปิด */
+}
+
+/* เอฟเฟกต์เด้ง */
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* 3. ปุ่มกากบาทปิด */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    color: #aaaaaa;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: #333333;
+}
+
+/* 4. ตัวหนังสือในกล่อง */
+.modal-title {
+    color: #004c99; /* สีส้ม */
+    margin: 0 0 5px 0;
+    font-size: 24px;
+}
+
+.modal-subtitle {
+    color: #666666;
+    margin: 0 0 25px 0;
+    font-size: 16px;
+}
+
+.modal-number {
+    font-size: 42px;
+    color: #444444;
+    margin: 0;
+}
+
+.social{
+    font-size: 24px;
+    color: white !important;
+    text-decoration: none !important;
+}
+
+.social a {
+    color: white !important;
+    text-decoration: none !important;
+    margin: 0 8px; 
+    transition: color 0.3s; 
+}
+
+.social a:hover {
+    color: var(--primary-blue) !important; 
+}
+
+.contact-wrapper {
+    display: flex;
+    gap: 50px;
+    margin-bottom: 50px;
+    text-align: left;
+}
+
+.contact-form-section {
+    flex: 2;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.contact-info-section {
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+}
+
+.form-row {
+    display: flex;
+    gap: 30px;
+}
+
+.form-group {
+    flex: 1;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* แต่งหัวข้อหรือกล่องพิมพ์ */
+.form-group label {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #333333;
+}
+
+/* แต่งกล่องพิมพ์ข้อความ (Input & Textarea) */
+.form-group input,
+.form-group textarea {
+    padding: 10px 15px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 20px;
+    transition: border-color 0.3s;
+    outline: none;
+}
+
+.form-group input:focus, 
+.form-group textarea:focus {
+    border-color: var(--primary-blue);
+}
+
+.submit-btn {
+    background-color:#111111;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color 0.3;
+}
+
+.submit-btn:hover {
+    background-color: var(--primary-blue);
+}
+
+/* -------------------------
+   สไตล์ของ ข้อมูลติดต่อ (ฝั่งขวา)
+   ------------------------- */
+.contact-info-section h2 {
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+/* W3Schools Flexbox: จัดให้ไอคอนกับข้อความอยู่ข้างกัน */
+.info-item {
+    display: flex;
+    align-items: flex-start; /* ให้ชิดด้านบนตรงกัน */
+    margin-bottom: 25px;
+}
+
+/* ตกแต่งไอคอน (หมุด, โทรศัพท์, ซองจดหมาย) */
+.info-item i {
+    font-size: 20px;
+    color: #333333;
+    margin-right: 15px; /* ระยะห่างระหว่างไอคอนกับข้อความ */
+    margin-top: 5px; /* ดันไอคอนลงมานิดนึงให้พอดีกับบรรทัดแรก */
+}
+
+/* ตกแต่งหัวข้อ (ที่อยู่, เบอร์โทร, อีเมล) */
+.info-item strong {
+    display: block; /* บังคับให้หัวข้ออยู่คนละบรรทัดกับเนื้อหา */
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+/* ตกแต่งเนื้อหาย่อย */
+.info-item p {
+    margin: 0;
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.6; /* เพิ่มระยะห่างระหว่างบรรทัดให้อ่านง่าย */
+}
+
+/* -------------------------
+   สไตล์ของ แผนที่ Google Maps
+   ------------------------- */
+.contact-map {
+    width: 100%;
+    flex-grow: 1; /* W3Schools: คำสั่งวิเศษ สั่งให้ยืดเต็มพื้นที่ว่างที่เหลือ! */
+    min-height: 250px; /* กันแผนที่บี้แบนเกินไปตอนหน้าจอมือถือ */
+    border-radius: 8px;
+    overflow: hidden; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+    margin-top: 20px; /* ดันให้ห่างจากข้อมูลอีเมลด้านบนนิดนึง */
+}
+
+.contact-map iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+hr {
+    border: 1px solid var(--primary-blue);
+}

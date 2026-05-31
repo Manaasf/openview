@@ -1,0 +1,115 @@
+body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            padding: 20px;
+            color: #333;
+        }
+        .admin-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 { margin-top: 0; }
+        
+        /* สไตล์ตาราง */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th { background-color: #004c99; color: white; }
+        
+        /* สไตล์ปุ่มต่างๆ */
+        .btn {
+            padding: 8px 12px;
+            text-decoration: none;
+            border-radius: 4px;
+            color: white;
+            font-size: 14px;
+            display: inline-block;
+        }
+        .btn-add { 
+            background-color: #28a745; 
+            margin-bottom: 15px; 
+        }
+        .btn-edit { 
+            background-color: #ffc107; 
+            color: black; 
+            margin-right: 5px; 
+        }
+        .btn-delete { 
+            background-color: #dc3545; 
+        }
+        
+        /* ย่อรูปในตารางให้ดูง่าย */
+        .admin-img { 
+            width: 60px; 
+            height: 60px; 
+            object-fit: cover; 
+            border-radius: 4px; 
+        }
+
+       /* สร้างกล่องจัดระเบียบส่วนหัว */
+        .header-top {
+            display: flex;
+            justify-content: space-between; /* ดันข้อความไปซ้าย ดันปุ่มไปขวา */
+            align-items: center; /* จัดให้อยู่กึ่งกลางแนวตั้งตรงกันพอดี */
+            border-bottom: 2px solid #eee; /* เส้นคั่นบางๆ เพิ่มความหรู */
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* ตกแต่งสีปุ่มออกจากระบบ (ส่วนความอวบเราจะยืมคลาส .btn มาใช้) */
+        .btn-logout {
+            background-color: #dc3545;
+            color: white;
+        }
+        
+        .btn-logout:hover {
+            background-color: #c82333; /* สีเข้มขึ้นนิดนึงตอนเอาเมาส์ชี้ */
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, sans-serif; 
+            background: #f4f7f6; 
+            padding: 20px; 
+        }
+        .container { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            background: white; 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 20px; 
+        }
+        th, td { 
+            border: 1px solid #ddd; 
+            padding: 12px; 
+            text-align: left; 
+        }
+        th { 
+            background-color: #17a2b8; 
+            color: white; 
+        }
+        .btn-back { 
+            display: inline-block; 
+            padding: 10px 15px; 
+            background: #6c757d; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 4px; 
+            margin-bottom: 20px;
+        }

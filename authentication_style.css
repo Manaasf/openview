@@ -1,0 +1,89 @@
+/* ล้างค่าเริ่มต้นของเบราว์เซอร์ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* จัดพื้นหลังและให้กล่องอยู่กึ่งกลางหน้าจอ */
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: #f4f7f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --------------------------------------
+   กล่องการ์ดหลัก (ใช้ได้ทั้ง Login และ Register)
+--------------------------------------- */
+/* auth-card ทำหน้าที่เป็นกล่องสีขาว ใช้ครอบฟอร์มทั้งหมด */
+.auth-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+/* ตกแต่งหัวข้อ h2 ให้อยู่ตรงกลาง */
+.auth-card h2 {
+    text-align: center;
+    color: #004c99;
+    margin-bottom: 25px;
+}
+
+/* --------------------------------------
+   ส่วนประกอบในฟอร์ม (ช่องกรอกและปุ่ม)
+--------------------------------------- */
+/* เว้นระยะห่างแต่ละช่องกรอกข้อมูล */
+.form-group {
+    margin-bottom: 15px;
+}
+
+/* ตกแต่งป้ายกำกับ (Label)  */
+.form-group label {
+    font-weight: bold;
+    color: #333;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* ตกแต่งช่องกรอกข้อความและช่องที่อยู่ */
+.form-group input, 
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+/* เปลี่ยนสีกรอบเป็นสีน้ำเงินตอนคลิกพิมพ์ */
+.form-group input:focus, 
+.form-group textarea:focus {
+    border-color: #004c99;
+    outline: none;
+}
+
+/* ตกแต่งปุ่มยืนยัน (ใช้ได้ทั้งปุ่มเข้าสู่ระบบและสมัครสมาชิก) */
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background 0.3s;
+}
+
+.btn-submit:hover {
+    background: #218838;
+}
