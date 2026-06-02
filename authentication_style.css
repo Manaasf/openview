@@ -1,89 +1,106 @@
-/* ล้างค่าเริ่มต้นของเบราว์เซอร์ */
+/* =========================================
+   สไตล์ของหน้า เข้าสู่ระบบ และ สมัครสมาชิก
+   ========================================= */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* จัดพื้นหลังและให้กล่องอยู่กึ่งกลางหน้าจอ */
 body {
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    background-color: #f4f7f6;
+    background-color: #f4f6f9; /* สีพื้นหลังเดียวกับหน้าหลัก */
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
 }
 
-/* --------------------------------------
-   กล่องการ์ดหลัก (ใช้ได้ทั้ง Login และ Register)
---------------------------------------- */
-/* auth-card ทำหน้าที่เป็นกล่องสีขาว ใช้ครอบฟอร์มทั้งหมด */
 .auth-card {
     background: #ffffff;
-    padding: 40px;
-    border-radius: 8px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    padding: 40px 50px;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08); /* เงาฟุ้งๆ ดูเป็นมืออาชีพ */
     width: 100%;
-    max-width: 400px;
+    max-width: 450px;
 }
 
-/* ตกแต่งหัวข้อ h2 ให้อยู่ตรงกลาง */
 .auth-card h2 {
     text-align: center;
-    color: #004c99;
-    margin-bottom: 25px;
+    color: #0066cc; /* สีน้ำเงินหลักของเว็บคุณ */
+    margin-bottom: 30px;
+    font-size: 26px;
+    font-weight: 800;
 }
 
-/* --------------------------------------
-   ส่วนประกอบในฟอร์ม (ช่องกรอกและปุ่ม)
---------------------------------------- */
-/* เว้นระยะห่างแต่ละช่องกรอกข้อมูล */
 .form-group {
-    margin-bottom: 15px;
+    margin-bottom: 20px;
 }
 
-/* ตกแต่งป้ายกำกับ (Label)  */
 .form-group label {
-    font-weight: bold;
-    color: #333;
+    font-weight: 600;
+    color: #333333;
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
+    font-size: 16px;
 }
 
-/* ตกแต่งช่องกรอกข้อความและช่องที่อยู่ */
+/* ตกแต่งช่องพิมพ์ให้ดูสะอาดตา */
 .form-group input, 
 .form-group textarea {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    padding: 12px 15px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
     font-size: 16px;
-    transition: border-color 0.3s;
+    transition: all 0.3s;
+    background-color: #fafafa;
 }
 
-/* เปลี่ยนสีกรอบเป็นสีน้ำเงินตอนคลิกพิมพ์ */
+/* เอฟเฟกต์ตอนคลิกพิมพ์ จะเปลี่ยนเป็นสีน้ำเงินของเว็บ */
 .form-group input:focus, 
 .form-group textarea:focus {
-    border-color: #004c99;
+    border-color: #0066cc;
+    background-color: #ffffff;
+    box-shadow: 0 0 5px rgba(0, 102, 204, 0.2);
     outline: none;
 }
 
-/* ตกแต่งปุ่มยืนยัน (ใช้ได้ทั้งปุ่มเข้าสู่ระบบและสมัครสมาชิก) */
+/* ปุ่มกดยืนยัน (สีดำแบบเดียวกับปุ่มหน้า Contact Us) */
 .btn-submit {
     width: 100%;
-    padding: 12px;
-    background: #28a745;
+    padding: 14px;
+    background: #111111; 
     color: white;
     border: none;
-    border-radius: 4px;
+    border-radius: 5px;
     cursor: pointer;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: bold;
     margin-top: 10px;
     transition: background 0.3s;
 }
 
 .btn-submit:hover {
-    background: #218838;
+    background: #0066cc; /* ชี้แล้วเปลี่ยนเป็นสีน้ำเงิน */
+}
+
+/* ลิงก์ด้านล่างฟอร์ม */
+.auth-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 15px;
+    color: #555;
+}
+
+.auth-link a {
+    color: #0066cc;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.auth-link a:hover {
+    color: #004c99;
+    text-decoration: underline;
 }

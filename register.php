@@ -2,20 +2,48 @@
 session_start();
 include 'connect.php';
 
-// เมื่อมีการกดปุ่มสมัครสมาชิก ให้รับข้อมูลมาบันทึก
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $username = $_POST['username'];
-    $password = $_POST['password'];
-    $fullname = $_POST['fullname'];
-    $address = $_POST['address'];
+    // 📍 รับค่าจากฟอร์ม (ใส่ ?? '' เผื่อกรณีลูกค้าไม่ได้กรอกข้อมูลบางช่อง จะได้ไม่ Error)
+    $fullname = $_POST['fullname'] ?? '';
+    $username = $_POST['username'] ?? '';
+    $password = $_POST['password'] ?? '';
+    $email = $_POST['email'] ?? '';
+    $phone = $_POST['phone'] ?? '';
 
-    $sql = "INSERT INTO users (username, password, fullname, address) VALUES (:user, :pass, :fname, :addr)";
-    $stmt = $conn->prepare($sql);
-    $stmt->execute([':user' => $username, ':pass' => $password, ':fname' => $fullname, ':addr' => $address]);
+    // เช็คว่ามี username นี้ในระบบหรือยัง
+    $check = $conn->prepare("SELECT id FROM users WHERE username = :usr");
+    $check->execute([':usr' => $username]);
 
-    // สมัครเสร็จให้เด้งไปหน้าเข้าสู่ระบบของลูกค้า
-    header("Location: login_user.php");
-    exit();
+    if ($check->rowCount() > 0) {
+        echo "<script>alert('ชื่อผู้ใช้นี้มีคนใช้แล้ว กรุณาเปลี่ยนใหม่!'); window.history.back();</script>";
+        exit();
+    } else {
+        try {
+            // บันทึกข้อมูลลงฐานข้อมูล
+            $sql = "INSERT INTO users (fullname, username, password, email, phone) 
+                    VALUES (:fullname, :username, :password, :email, :phone)";
+            
+            $stmt = $conn->prepare($sql);
+            
+            // เข้ารหัสผ่านก่อนบันทึก (เพื่อความปลอดภัย)
+            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+            
+            $stmt->execute([
+                ':fullname' => $fullname,
+                ':username' => $username,
+                ':password' => $hashed_password,
+                ':email' => $email,
+                ':phone' => $phone
+            ]);
+
+            echo "<script>alert('สมัครสมาชิกสำเร็จ! ยินดีต้อนรับครับ'); window.location.href='login_user.php';</script>";
+            exit();
+            
+        } catch (PDOException $e) {
+            // 📍 ถ้า Error มันจะโชว์ข้อความสีแดงแบบชัดๆ ออกมาหน้าเว็บเลยครับ
+            die("เกิดข้อผิดพลาดของฐานข้อมูล: " . $e->getMessage());
+        }
+    }
 }
 ?>
 
@@ -47,11 +75,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <div class="form-group">
                 <label>ชื่อ-นามสกุล</label>
                 <input type="text" name="fullname" required>
-            </div>
-
-            <div class="form-group">
-                <label>ที่อยู่จัดส่ง</label>
-                <textarea name="address" rows="3" required></textarea>
             </div>
 
             <button type="submit" class="btn-submit">สมัครสมาชิก</button>

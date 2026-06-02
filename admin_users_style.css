@@ -1,0 +1,80 @@
+/* =========================================
+   สไตล์หน้าจัดการพนักงาน (Admin Users)
+   ========================================= */
+
+.user-table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 20px; 
+    background: #fff; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+    border-radius: 8px; 
+    overflow: hidden; 
+}
+
+.user-table th, .user-table td { 
+    padding: 15px; 
+    border-bottom: 1px solid #eee; 
+    text-align: left; 
+}
+
+.user-table th { 
+    background-color: #004c99; 
+    color: white; 
+}
+
+/* ป้าย Tag บอกตำแหน่ง */
+.role-badge { 
+    padding: 5px 10px; 
+    border-radius: 20px; 
+    font-size: 13px; 
+    font-weight: bold; 
+}
+.role-owner { 
+    background: #d4edda; 
+    color: #155724; 
+}
+.role-staff { 
+    background: #e2e3e5; 
+    color: #383d41; 
+}
+
+/* ฟอร์มเพิ่มพนักงาน */
+.add-user-box { 
+    background: #fff; 
+    padding: 20px; 
+    border-radius: 8px; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+    margin-bottom: 30px; 
+    border-top: 4px solid #28a745; 
+}
+
+.form-row { 
+    display: flex; 
+    gap: 15px; 
+    align-items: flex-end; 
+}
+
+.form-row input, .form-row select { 
+    padding: 10px; 
+    border: 1px solid #ccc; 
+    border-radius: 4px; 
+    width: 100%; 
+    box-sizing: border-box;
+}
+
+.btn-add-user { 
+    background: #28a745; 
+    color: white; 
+    border: none; 
+    padding: 11px 20px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    white-space: nowrap; 
+    transition: background 0.3s;
+}
+
+.btn-add-user:hover {
+    background: #218838;
+}

@@ -1,0 +1,86 @@
+/* =========================================
+   แถบเครื่องมือด้านบน (จัดเรียง + ค้นหา ให้อยู่บรรทัดเดียวกัน)
+   ========================================= */
+.shop-header-toolbar {
+    display: flex;
+    justify-content: space-between; /* ดันให้อันนึงชิดซ้าย อันนึงชิดขวา */
+    align-items: center; /* ให้อยู่ตรงกลางบรรทัดพอดี */
+    margin-bottom: 20px;
+    flex-wrap: wrap; /* เผื่อหน้าจอมือถือแคบ มันจะปัดลงบรรทัดใหม่ให้อัตโนมัติ */
+    gap: 15px;
+}
+
+/* ปรับฟอร์มค้นหาให้อยู่บรรทัดเดียวกันเป๊ะๆ */
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* ระยะห่างระหว่างช่องกรอกกับปุ่ม */
+}
+
+/* รีเซ็ต margin เดิมไม่ให้มันเว้นที่แปลกๆ */
+.search-container {
+    margin-bottom: 0; 
+    text-align: right;
+}
+
+.search-input {
+    padding: 10px;
+    width: 250px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+}
+
+.search-btn {
+    padding: 10px 20px;
+    background-color: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.search-btn:hover {
+    background-color: #004c99;
+}
+
+.search-clear {
+    display: inline-flex; /* ช่วยให้ปุ่มความสูงเป๊ะและจัดข้อความกึ่งกลาง */
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+    color: #ffffff;
+    text-decoration: none; /* เอาเส้นใต้ออกตอนปกติ */
+    background-color: #dc3545; /* สีแดงพรีเมียม เข้ากับปุ่มออกจากระบบ */
+    border: none;
+    border-radius: 4px; /* ให้ความโค้งมนเท่ากับปุ่มค้นหาสีน้ำเงิน */
+    padding: 8px 18px; /* ปรับขนาดให้พอดีกับกล่องค้นหา */
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.3s ease; /* เปลี่ยนสีแบบสมูท */
+    height: 100%; /* บังคับความสูงให้เท่ากับปุ่มข้างๆ (ถ้าอยู่ในฟอร์มเดียวกัน) */
+    box-sizing: border-box;
+}
+
+/* เวลาเอาเมาส์ไปชี้ (Hover) */
+.search-clear:hover {
+    background-color: #c82333; /* สีแดงเข้มขึ้นเวลากด */
+    color: #ffffff; /* ย้ำสีตัวอักษรให้เป็นสีขาว */
+    text-decoration: none; /* 📍 ดักไว้ไม่ให้มีเส้นใต้โผล่มาเด็ดขาด */
+}
+
+.search-not-found {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px;
+    color: #dc3545;
+    background-color: #f8d7da;
+    border-radius: 8px;
+}
+
+.product-sku {
+    font-size: 12px;
+    color: #888888;
+    margin-bottom: 5px;
+}

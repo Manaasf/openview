@@ -1,0 +1,88 @@
+/* =========================================
+   สไตล์ของหน้า รายละเอียดคำสั่งซื้อ (Order Detail)
+   ========================================= */
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background: #f4f6f9; 
+    margin: 0; 
+    padding: 20px; 
+}
+
+.admin-container { 
+    max-width: 1000px; 
+    margin: 0 auto; 
+}
+
+/* กล่องแสดงข้อมูลลูกค้าและสถานะบิล */
+.info-card {
+    background: #ffffff; 
+    padding: 30px; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* กล่องตารางรายการสินค้า */
+.detail-card {
+    background: #ffffff; 
+    padding: 30px; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+}
+
+/* ตารางแสดงสินค้า */
+.detail-table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 15px; 
+}
+
+.detail-table th, .detail-table td { 
+    padding: 12px; 
+    border-bottom: 1px solid #eeeeee; 
+    text-align: left; 
+}
+
+.detail-table th { 
+    background-color: #f8f9fa; 
+    color: #333333; 
+}
+
+/* ฟอร์มสำหรับเปลี่ยนสถานะบิล */
+.status-form {
+    
+    padding: 15px;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.status-select {
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #cccccc;
+    font-size: 14px;
+}
+
+.btn-update {
+    background: #0066cc;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-update:hover {
+    background: #004c99;
+}
+
+.btn-back { 
+    color: #666666; 
+    text-decoration: none; 
+    font-weight: bold; 
+    display: inline-block;
+    margin-bottom: 20px;
+}

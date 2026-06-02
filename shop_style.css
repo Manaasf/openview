@@ -1,0 +1,78 @@
+/* =========================================
+   สไตล์ของหน้า ตะกร้าสินค้า (Shop)
+   ========================================= */
+.cart-container { 
+    max-width: 1000px; 
+    margin: 50px auto; 
+    padding: 30px; 
+    background: white; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08); 
+}
+
+.cart-table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 20px; 
+}
+
+.cart-table th, 
+.cart-table td { 
+    padding: 15px; 
+    text-align: left; 
+    border-bottom: 1px solid #eeeeee; 
+}
+
+.cart-table th { 
+    background-color: #f4f6f9; 
+    color: #0066cc; 
+    font-size: 18px; 
+}
+
+.cart-table img { 
+    width: 80px; 
+    height: 80px; 
+    object-fit: cover; 
+    border-radius: 5px; 
+    border: 1px solid #cccccc; 
+}
+
+.btn-remove { 
+    color: white; 
+    background: #dc3545; 
+    padding: 8px 15px; 
+    text-decoration: none; 
+    border-radius: 4px; 
+    font-size: 14px; 
+    transition: background 0.3s; 
+}
+
+.btn-remove:hover { 
+    background: #c82333; 
+}
+
+.btn-checkout { 
+    background: #111111; 
+    color: white; 
+    padding: 15px 30px; 
+    text-decoration: none; 
+    border-radius: 5px; 
+    font-weight: bold; 
+    font-size: 18px; 
+    float: right; 
+    margin-top: 20px; 
+    transition: background 0.3s; 
+}
+
+.btn-checkout:hover { 
+    background: #0066cc; 
+}
+
+.total-row { 
+    font-size: 24px; 
+    font-weight: bold; 
+    text-align: right; 
+    margin-top: 30px; 
+    border-top: 2px solid #0066cc; 
+    padding-top: 20px; 
+}

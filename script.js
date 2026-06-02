@@ -23,3 +23,18 @@ window.onclick = function(event) {
         modal.style.display = "none";
     }
 }
+
+
+// ฟังก์ชันแอบส่งข้อมูลเข้าตะกร้าเบื้องหลัง (AJAX)
+function addToCartSilent(url) {
+    fetch(url) // ยิงข้อมูลไปที่ shop.php เงียบๆ
+    .then(() => {
+        // อัปเดตตัวเลขบน Navbar (ดึงฟังก์ชันที่เราเคยทำไว้ใน navbar.php มาใช้)
+        if (typeof updateCartCount === 'function') {
+            updateCartCount();
+        }
+        // แจ้งเตือนลูกค้า
+        alert('เพิ่มสินค้าลงตะกร้าเรียบร้อยแล้วครับ! 🛒✨');
+    })
+    .catch(error => console.error('Error adding to cart:', error));
+}

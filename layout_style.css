@@ -1,4 +1,6 @@
-/* กำหนดสีหลักของธีม */
+/* =========================================
+   1. กำหนดสีหลักของธีม (Variables)
+   ========================================= */
 :root {
     --primary-blue: #0066cc; 
     --dark-gray: #333333;
@@ -15,15 +17,19 @@ body {
     color: var(--dark-gray);
 }
 
-/* -------------------------
-   สไตล์ของ Header (แถบเมนู)
-   ------------------------- */
+hr {
+    border: 1px solid var(--primary-blue);
+}
+
+/* =========================================
+   2. สไตล์ของ Header (แถบเมนู Navbar)
+   ========================================= */
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
     background-color: var(--white);
-    padding: 15px 50px;
+    padding: 15px 20px; 
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
     position: sticky;
     top: 0;
@@ -77,17 +83,19 @@ ul.nav-links {
 
 ul.nav-links li {
     position: relative;
-    margin: 0 5px;
+    margin: 0 2px;
+    
 }
 
 ul.nav-links a {
     display: block;
     color: var(--text-gray);
     text-decoration: none;
-    padding: 10px 18px;
-    font-size: 16px;
-    font-weight: 500;
+    padding: 10px 12px; 
+    font-size: 15px; 
+    font-weight: 600;
     transition: color 0.3s ease;
+    white-space: nowrap; /* บังคับไม่ให้คำฉีกตกบรรทัด */
 }
 
 ul.nav-links a:hover, .dropdown:hover .dropbtn {
@@ -138,9 +146,9 @@ ul.nav-links a:hover, .dropdown:hover .dropbtn {
     box-shadow: 0 4px 8px rgba(0, 102, 204, 0.3);
 }
 
-/* -------------------------
-   พื้นที่เนื้อหาจำลอง (Main)
-   ------------------------- */
+/* =========================================
+   3. พื้นที่เนื้อหาจำลอง (Main)
+   ========================================= */
 .main-content {
     padding: 100px 20px;
     text-align: center;
@@ -151,9 +159,9 @@ ul.nav-links a:hover, .dropdown:hover .dropbtn {
     color: var(--primary-blue);
 }
 
-/* -------------------------
-   สไตล์ของ Footer
-   ------------------------- */
+/* =========================================
+   4. สไตล์ของ Footer
+   ========================================= */
 .footer {
     background-color: var(--dark-gray);
     color: #bbbbbb;
@@ -169,9 +177,26 @@ ul.nav-links a:hover, .dropdown:hover .dropbtn {
     margin-bottom: 5px;
 }
 
-/* -------------------------
-   สไตล์ของ FAB Menu (ปุ่มลอยมุมขวาล่าง)
-   ------------------------- */
+.social {
+    font-size: 24px;
+    color: white !important;
+    text-decoration: none !important;
+}
+
+.social a {
+    color: white !important;
+    text-decoration: none !important;
+    margin: 0 8px; 
+    transition: color 0.3s; 
+}
+
+.social a:hover {
+    color: var(--primary-blue) !important; 
+}
+
+/* =========================================
+   5. สไตล์ของ FAB Menu (ปุ่มลอยมุมขวาล่าง)
+   ========================================= */
 .fab-container {
     position: fixed;
     bottom: 30px;
@@ -186,7 +211,7 @@ ul.nav-links a:hover, .dropdown:hover .dropbtn {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 15px;         
+    gap: 15px;        
     margin-bottom: 20px; 
     margin-right: 2px !important; 
     opacity: 0;
@@ -207,7 +232,6 @@ ul.nav-links a:hover, .dropdown:hover .dropbtn {
     cursor: pointer;
 }
 
-/* ควบคุมสีและเส้นใต้ของเมนูลิงก์ทั้งหมด */
 .menu-item, 
 .menu-item:visited, 
 .menu-item:hover, 
@@ -253,13 +277,11 @@ ul.nav-links a:hover, .dropdown:hover .dropbtn {
     color: white !important;
 }
 
-/* สีปุ่มย่อย */
 .line-color { background-color: #00c300; }
 .phone-color { background-color: #0084ff; }
 .email-color { background-color: #4eb68a; }
 .chat-color { background-color: #61a6ff; }
 
-/* ปุ่มกดหลักสีแดง */
 .my-button {
     background-color: #111111;
     color: white; 
@@ -280,24 +302,22 @@ ul.nav-links a:hover, .dropdown:hover .dropbtn {
     background-color: #ff3333; 
 }
 
-/* -------------------------
-   สไตล์ของ Pop-up (Modal)
-   ------------------------- */
-/* 1. พื้นหลังสีดำโปร่งใส คลุมเต็มหน้าจอ */
+/* =========================================
+   6. สไตล์ของ Pop-up (Modal โทรหาเรา)
+   ========================================= */
 .modal-overlay {
-    display: none; /* ซ่อนไว้ก่อนแต่แรก */
+    display: none; 
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.7); /* สีดำโปร่งใส */
-    z-index: 10000; /* บังคับให้อยู่บนสุดทับทุกสิ่งในเว็บ */
+    background-color: rgba(0, 0, 0, 0.7); 
+    z-index: 10000; 
     justify-content: center;
     align-items: center;
 }
 
-/* 2. กล่องเนื้อหาสีขาวตรงกลาง */
 .modal-box {
     background-color: white;
     padding: 50px 70px;
@@ -305,16 +325,14 @@ ul.nav-links a:hover, .dropdown:hover .dropbtn {
     text-align: center;
     position: relative;
     box-shadow: 0 5px 20px rgba(0,0,0,0.4);
-    animation: popIn 0.3s ease; /* เอฟเฟกต์เด้งดึ๋งตอนเปิด */
+    animation: popIn 0.3s ease; 
 }
 
-/* เอฟเฟกต์เด้ง */
 @keyframes popIn {
     from { transform: scale(0.8); opacity: 0; }
     to { transform: scale(1); opacity: 1; }
 }
 
-/* 3. ปุ่มกากบาทปิด */
 .close-btn {
     position: absolute;
     top: 15px;
@@ -329,9 +347,8 @@ ul.nav-links a:hover, .dropdown:hover .dropbtn {
     color: #333333;
 }
 
-/* 4. ตัวหนังสือในกล่อง */
 .modal-title {
-    color: #004c99; /* สีส้ม */
+    color: #004c99; 
     margin: 0 0 5px 0;
     font-size: 24px;
 }
@@ -348,23 +365,9 @@ ul.nav-links a:hover, .dropdown:hover .dropbtn {
     margin: 0;
 }
 
-.social{
-    font-size: 24px;
-    color: white !important;
-    text-decoration: none !important;
-}
-
-.social a {
-    color: white !important;
-    text-decoration: none !important;
-    margin: 0 8px; 
-    transition: color 0.3s; 
-}
-
-.social a:hover {
-    color: var(--primary-blue) !important; 
-}
-
+/* =========================================
+   7. สไตล์ของหน้าติดต่อเรา (Contact Us)
+   ========================================= */
 .contact-wrapper {
     display: flex;
     gap: 50px;
@@ -396,7 +399,6 @@ ul.nav-links a:hover, .dropdown:hover .dropbtn {
     flex-direction: column;
 }
 
-/* แต่งหัวข้อหรือกล่องพิมพ์ */
 .form-group label {
     font-size: 20px;
     font-weight: 600;
@@ -404,7 +406,6 @@ ul.nav-links a:hover, .dropdown:hover .dropbtn {
     color: #333333;
 }
 
-/* แต่งกล่องพิมพ์ข้อความ (Input & Textarea) */
 .form-group input,
 .form-group textarea {
     padding: 10px 15px;
@@ -429,71 +430,58 @@ ul.nav-links a:hover, .dropdown:hover .dropbtn {
     border-radius: 5px;
     font-size: 20px;
     cursor: pointer;
-    transition: background-color 0.3;
+    transition: background-color 0.3s;
 }
 
 .submit-btn:hover {
     background-color: var(--primary-blue);
 }
 
-/* -------------------------
-   สไตล์ของ ข้อมูลติดต่อ (ฝั่งขวา)
-   ------------------------- */
 .contact-info-section h2 {
     font-size: 32px;
     margin-top: 0;
     margin-bottom: 30px;
 }
 
-/* W3Schools Flexbox: จัดให้ไอคอนกับข้อความอยู่ข้างกัน */
 .info-item {
     display: flex;
-    align-items: flex-start; /* ให้ชิดด้านบนตรงกัน */
+    align-items: flex-start;
     margin-bottom: 25px;
 }
 
-/* ตกแต่งไอคอน (หมุด, โทรศัพท์, ซองจดหมาย) */
 .info-item i {
     font-size: 20px;
     color: #333333;
-    margin-right: 15px; /* ระยะห่างระหว่างไอคอนกับข้อความ */
-    margin-top: 5px; /* ดันไอคอนลงมานิดนึงให้พอดีกับบรรทัดแรก */
+    margin-right: 15px;
+    margin-top: 5px;
 }
 
-/* ตกแต่งหัวข้อ (ที่อยู่, เบอร์โทร, อีเมล) */
 .info-item strong {
-    display: block; /* บังคับให้หัวข้ออยู่คนละบรรทัดกับเนื้อหา */
+    display: block; 
     font-size: 16px;
     margin-bottom: 5px;
 }
 
-/* ตกแต่งเนื้อหาย่อย */
 .info-item p {
     margin: 0;
     color: #666666;
     font-size: 14px;
-    line-height: 1.6; /* เพิ่มระยะห่างระหว่างบรรทัดให้อ่านง่าย */
+    line-height: 1.6; 
 }
 
-/* -------------------------
-   สไตล์ของ แผนที่ Google Maps
-   ------------------------- */
+/* แผนที่ Google Maps */
 .contact-map {
     width: 100%;
-    flex-grow: 1; /* W3Schools: คำสั่งวิเศษ สั่งให้ยืดเต็มพื้นที่ว่างที่เหลือ! */
-    min-height: 250px; /* กันแผนที่บี้แบนเกินไปตอนหน้าจอมือถือ */
+    flex-grow: 1; 
+    min-height: 250px; 
     border-radius: 8px;
     overflow: hidden; 
     box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
-    margin-top: 20px; /* ดันให้ห่างจากข้อมูลอีเมลด้านบนนิดนึง */
+    margin-top: 20px; 
 }
 
 .contact-map iframe {
     width: 100%;
     height: 100%;
     display: block;
-}
-
-hr {
-    border: 1px solid var(--primary-blue);
 }

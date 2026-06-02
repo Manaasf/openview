@@ -1,0 +1,73 @@
+/* =========================================
+   สไตล์หน้า รายละเอียดใบเสร็จลูกค้า
+   ========================================= */
+.receipt-container {
+    max-width: 800px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    border-top: 5px solid #0066cc;
+}
+
+.receipt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #eeeeee;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.receipt-title h2 {
+    margin: 0;
+    color: #333;
+}
+
+.receipt-title p {
+    margin: 5px 0 0 0;
+    color: #666;
+}
+
+.receipt-status {
+    text-align: right;
+}
+
+.receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.receipt-table th, .receipt-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eeeeee;
+    text-align: left;
+}
+
+.receipt-table th {
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+.summary-box {
+    margin-top: 30px;
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 5px;
+    text-align: right;
+}
+
+.btn-back {
+    display: inline-block;
+    margin-top: 20px;
+    color: #666;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.btn-back:hover {
+    color: #0066cc;
+}

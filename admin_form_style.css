@@ -1,0 +1,91 @@
+/* =========================================
+   สไตล์สำหรับฟอร์มหลังบ้าน (เพิ่ม / แก้ไข สินค้า)
+   ========================================= */
+
+.admin-form-wrapper {
+    max-width: 800px; /* บังคับไม่ให้กล่องยืดกินขอบจอ */
+    margin: 0 auto; /* จัดให้อยู่กึ่งกลางหน้าจอ */
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-top: 4px solid #28a745; /* สีเขียวบอกสถานะว่ากำลัง "เพิ่ม" */
+}
+
+/* หัวข้อฟอร์ม */
+.form-header {
+    margin-top: 0;
+    border-bottom: 2px solid #eeeeee;
+    padding-bottom: 15px;
+    color: #333333;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* กลุ่มช่องกรอกข้อมูล */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #2c3e50;
+}
+
+/* ช่องกรอกข้อความและตัวเลข */
+.form-group input[type="text"],
+.form-group input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 15px;
+    box-sizing: border-box; /* 📍 สำคัญมาก: ป้องกันไม่ให้ช่องกรอกล้นทะลุขอบกล่อง */
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #0066cc;
+    outline: none;
+}
+
+/* กลุ่มปุ่มกดด้านล่าง */
+.btn-group {
+    margin-top: 35px;
+    display: flex;
+    gap: 10px;
+}
+
+.btn-save {
+    background: #28a745;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+.btn-save:hover { background: #218838; }
+
+.btn-cancel {
+    background: #6c757d;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    transition: background 0.3s;
+}
+
+.btn-cancel:hover { background: #5a6268; }

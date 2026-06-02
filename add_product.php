@@ -1,51 +1,68 @@
 <?php
-session_start();
+session_start(); 
 if (!isset($_SESSION['admin_logged_in'])) {
-    header("Location: login.php");
+    header("Location: admin_login.php");
     exit();
 }
 include 'connect.php';
 
-// เช็คว่ามีการกดปุ่ม "บันทึกข้อมูล" (ส่งข้อมูลแบบ POST) มาหรือไม่
+// เมื่อมีการกดปุ่ม "เพิ่มสินค้า"
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     
-    // รับค่าที่กรอกมาจากช่อง Input ในฟอร์ม
-    $name = $_POST['name'];
-    $price = $_POST['price'];
-    $sale_price = $_POST['sale_price'];
-    $image = $_POST['image'];
-    $discount = $_POST['discount'];
-
-    // เตรียมคำสั่ง SQL เพื่อเพิ่มข้อมูล (ใช้ : นำหน้าเพื่อป้องกันการโดนแฮกแบบ SQL Injection)
-    $sql = "INSERT INTO products (name, price, sale_price, image, discount) 
-            VALUES (:name, :price, :sale_price, :image, :discount)";
+    $product_code = $_POST['product_code'] ?? ''; 
+    $product_name = $_POST['product_name'] ?? '';
+    $description = $_POST['description'] ?? ''; // 📍 รับค่ารายละเอียดสินค้า
+    $price = $_POST['price'] ?? 0;
+    $sale_price = $_POST['sale_price'] ?? 0;
     
+    $image = $_POST['image'] ?? '';
+    $image2 = $_POST['image2'] ?? ''; // 📍 รับค่ารูปที่ 2
+    $image3 = $_POST['image3'] ?? ''; // 📍 รับค่ารูปที่ 3
+    
+    $discount = $_POST['discount'] ?? '';
+    $stock = $_POST['stock'] ?? 0; // 📍 รับค่าสต๊อก
+
+// 📍 อัปเดต SQL
+    $sql = "INSERT INTO products (product_code, product_name, description, price, sale_price, image, image2, image3, discount, stock) 
+        VALUES (:product_code, :product_name, :description, :price, :sale_price, :image, :image2, :image3, :discount, :stock)";
     $stmt = $conn->prepare($sql);
-    
-    // เอาข้อมูลที่รับมา ยัดใส่เข้าไปในคำสั่ง SQL
-    $stmt->bindParam(':name', $name);
-    $stmt->bindParam(':price', $price);
-    $stmt->bindParam(':sale_price', $sale_price);
-    $stmt->bindParam(':image', $image);
-    $stmt->bindParam(':discount', $discount);
-    
-    // สั่งรันคำสั่ง ถ้าสำเร็จให้เด้งกลับไปหน้า admin.php
-    if ($stmt->execute()) {
-        // 📍 ขอ ID ของสินค้าที่เพิ่งเพิ่มเข้าไป
-        $new_product_id = $conn->lastInsertId();
-        $admin_name = $_SESSION['admin_username'];
-        $log_detail = "✨ เพิ่มสินค้าใหม่เข้าระบบ";
 
-        // จดประวัติการเพิ่มสินค้า
-        $sql_log = "INSERT INTO product_logs (product_id, action_detail, admin_username) VALUES (:pid, :detail, :admin_name)";
-        $stmt_log = $conn->prepare($sql_log);
-        $stmt_log->execute([':pid' => $new_product_id, ':detail' => $log_detail, ':admin_name' => $admin_name]);
+    $stmt->execute([
+    ':product_code' => $product_code,
+    ':product_name' => $product_name,
+    ':description' => $description,
+    ':price' => $price,
+    ':sale_price' => $sale_price,
+    ':image' => $image,
+    ':image2' => $image2,
+    ':image3' => $image3,
+    ':discount' => $discount,
+    ':stock' => $stock // 📍 ส่งค่าสต๊อกลง DB
+    ]);
 
-        header("Location: admin.php");
+    try {
+        // 📍 อัปเดตคำสั่ง SQL ให้บันทึก description, image2, image3 ลงฐานข้อมูลด้วย
+        $sql = "INSERT INTO products (product_code, product_name, description, price, sale_price, image, image2, image3, discount) 
+                VALUES (:product_code, :product_name, :description, :price, :sale_price, :image, :image2, :image3, :discount)";
+        $stmt = $conn->prepare($sql);
+        
+        $stmt->execute([
+            ':product_code' => $product_code,
+            ':product_name' => $product_name,
+            ':description' => $description,
+            ':price' => $price,
+            ':sale_price' => $sale_price,
+            ':image' => $image,
+            ':image2' => $image2,
+            ':image3' => $image3,
+            ':discount' => $discount
+        ]);
+        
+        echo "<script>alert('เพิ่มสินค้าใหม่เรียบร้อยแล้ว!'); window.location.href='admin_products.php';</script>";
         exit();
-    }
-    else {
-        echo "เกิดข้อผิดพลาดในการบันทึกข้อมูล";
+        
+    } catch (PDOException $e) {
+        echo "<script>alert('เกิดข้อผิดพลาด: " . $e->getMessage() . "');</script>";
     }
 }
 ?>
@@ -54,47 +71,84 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <title>เพิ่มสินค้าใหม่ - OPEN VIEW</title>
-    <link rel="stylesheet" href="product_style.css">
+    <title>เพิ่มสินค้าใหม่ - Admin OPEN VIEW</title>
+    <link rel="stylesheet" href="admin_dashboard_style.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="admin_form_style.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
+<body style="display: flex; height: 100vh; overflow: hidden; margin: 0; background: #f4f6f9;">
 
-    <div class="form-container">
-        <h2>📦 เพิ่มสินค้าใหม่</h2>
-        
-        <form action="add_product.php" method="POST">
-            
-            <div class="form-group">
-                <label>ชื่อสินค้า</label>
-                <input type="text" name="name" required placeholder="เช่น กล้องวงจรปิดโดม...">
-            </div>
-            
-            <div class="form-group">
-                <label>ราคาขาย (บาท)</label>
-                <input type="number" name="price" required placeholder="เช่น 1500">
-            </div>
-            
-            <div class="form-group">
-                <label>ราคาลด (sale_price)</label>
-                <input type="number" name="sale_price" placeholder="เช่น 1990">
-            </div>
-            
-            <div class="form-group">
-                <label>ลิงก์รูปภาพ (URL) หรือ ไฟล์รูปภาพ</label>
-                <input type="text" name="image" required placeholder="https://...">
-            </div>
-            
-            <div class="form-group">
-                <label>ป้ายส่วนลด (ถ้ามี)</label>
-                <input type="text" name="discount" placeholder="เช่น -10%">
-            </div>
+    <?php include 'admin_sidebar.php'; ?>
 
-            <div class="btn-group">
-                <button type="submit" class="btn-save">💾 บันทึกข้อมูล</button>
-                <a href="admin.php" class="btn-cancel">❌ ยกเลิก</a>
-            </div>
+    <div class="main-content" style="flex: 1; overflow-y: auto; padding: 40px 20px;">
+        <div class="admin-form-wrapper">
+            
+            <h2 class="form-header">
+                <i class="fas fa-plus-circle" style="color: #28a745;"></i> เพิ่มสินค้าใหม่
+            </h2>
 
-        </form>
+            <form action="add_product.php" method="POST">
+                
+                <div style="display: flex; gap: 20px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>รหัสสินค้า </label>
+                        <input type="text" name="product_code" placeholder="เช่น CAM-8K-002" required>
+                    </div>
+                    <div class="form-group" style="flex: 2;">
+                        <label>ชื่อสินค้า</label>
+                        <input type="text" name="product_name" placeholder="เช่น กล้องวงจรปิด OPEN VIEW 8K" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>รายละเอียดสินค้า </label>
+                    <textarea name="description" rows="5" placeholder="พิมพ์รายละเอียด สเปค หรือจุดเด่นของสินค้าที่นี่..." style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; font-size: 15px; resize: vertical;" required></textarea>
+                </div>
+                
+                <div style="display: flex; gap: 20px;">
+                <div class="form-group" style="flex: 1;">
+                    <label>ราคาขาย (บาท)</label>
+                    <input type="number" name="price" placeholder="เช่น 1290" required>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>ราคาเต็มก่อนลด</label>
+                    <input type="number" name="sale_price" placeholder="เช่น 1590">
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>จำนวนสต๊อก *</label>
+                    <input type="number" name="stock" placeholder="เช่น 50" required style="border-color: #0066cc;">
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>ป้ายส่วนลด</label>
+                    <input type="text" name="discount" placeholder="เช่น -20%">
+                </div>
+            </div>
+                
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; border: 1px solid #eee; margin-bottom: 20px;">
+                    <h4 style="margin-top: 0; color: #0066cc;">ภาพประกอบสินค้า (ลิงก์ URL)</h4>
+                    <div class="form-group">
+                        <label>รูปภาพหลัก (ปก) *</label>
+                        <input type="text" name="image" placeholder="เช่น uploads/cam_main.jpg" required>
+                    </div>
+                    <div style="display: flex; gap: 20px;">
+                        <div class="form-group" style="flex: 1;">
+                            <label>รูปภาพที่ 2 (เว้นว่างได้)</label>
+                            <input type="text" name="image2" placeholder="เช่น uploads/cam_side.jpg">
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label>รูปภาพที่ 3 (เว้นว่างได้)</label>
+                            <input type="text" name="image3" placeholder="เช่น uploads/cam_back.jpg">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn-save"><i class="fas fa-save"></i> บันทึกสินค้าใหม่</button>
+                    <a href="admin_products.php" class="btn-cancel"><i class="fas fa-times" style="margin-right: 5px;"></i> ยกเลิก</a>
+                </div>
+
+            </form>
+        </div>
     </div>
 
 </body>

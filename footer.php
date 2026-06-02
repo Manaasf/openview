@@ -4,6 +4,7 @@
         <a href="https://line.me/ti/p/WDdj7oLDm-" target="_blank" class="menu-item">
             <div class="menu-label">แชทผ่าน LINE</div>
             <div class="menu-icon line-color"><i class="fab fa-line"></i></div>
+            
         </a>
 
         <a href="javascript:void(0)" onclick="openModal()" class="menu-item">

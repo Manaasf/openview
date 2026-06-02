@@ -132,6 +132,7 @@
     /* ซ่อนตัวหนังสือถ้าเกิน 2 บรรทัด แล้วใส่ ... */
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2; 
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
@@ -209,6 +210,8 @@
     font-family: inherit;
     font-size: 14px;
     transition: background-color 0.2s;
+    style="text-decoration: none;
+    
 }
 
 .btn-buy:hover {
